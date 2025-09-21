@@ -1,0 +1,140 @@
+/* Esto hace que todos los elementos se adapten al tamaño real */
+        /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Contenedor general */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh; /* ocupa toda la pantalla */
+      overflow: hidden;
+    }
+
+    /* Video de fondo */
+    #fondo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0; /* fondo */
+    }
+
+    /* Barra de navegación encima del video */
+    nav {
+       position: absolute;
+  top: 20px; /* separación desde arriba */
+  left: 50%;
+  transform: translateX(-50%); /* centra horizontal */
+  width: 70%;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px 0;
+  z-index: 1; /* delante del video */
+  box-shadow: 0 2px 5pc rgba(0,0,0,0.6);
+ 
+  
+  /* Bordes */
+  border: 2px solid #ccc;
+  border-radius: 12px;
+}
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      font-size: 18px;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      transform: scale(1.2);
+      color: #0077cc;
+    }
+
+    /* Contenido central */
+    #contenido {
+  position: absolute;     /* usamos absolute para centrarlo dentro del contenedor */
+  top: 50%;               /* mitad vertical */
+  left: 50%;              /* mitad horizontal */
+  transform: translate(-50%, -100%); /* lo centra en ambos ejes */
+  z-index: 1;
+  color: white;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  display: inline-block;
+  padding: 20px 30px;
+  border-radius: 12px;
+}
+
+    /* Redes sociales abajo pero dentro del video */
+       /* Redes sociales */
+    .redes {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      z-index: 1;
+    }
+    .redes a {
+      text-decoration: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .redes a:hover { transform: scale(1.1); opacity: 0.85; }
+
+    /* Colores oficiales */
+    .facebook { background: #1877f2; }
+    .instagram {
+      background: radial-gradient(circle at 30% 107%, 
+        #fdf497 0%, #fdf497 5%, 
+        #fd5949 45%, 
+        #d6249f 60%, 
+        #0e49fa 90%);
+    }
+    .tiktok {
+  background: #000000; /* negro */
+  position: relative;
+  overflow: hidden;
+}
+
+
+.tiktok:hover {
+  opacity: 0.9;
+}
+    .youtube { background: #ff0000; }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      nav {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 0;
+      }
+      nav a {
+        font-size: 16px;
+      }
+      #contenido {
+        width: 90%;
+        font-size: 14px;
+      }
+      .redes {
+        flex-wrap: wrap;
+      }
+    }

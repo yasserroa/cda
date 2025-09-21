@@ -1,0 +1,127 @@
+/* Reset básico */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url('videodefondo/bautizo.jpeg') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  text-align: center;
+}
+
+/* Encabezado con botones */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 15px;
+}
+
+/* Botones hamburguesa y admin */
+.menu-btn, .admin-btn {
+  font-size: 18px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  border-radius: 20px;
+  cursor: pointer;
+  color: white;
+  margin: 5px;
+  transition: 0.3s ease;
+}
+
+.menu-btn:hover, .admin-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Menú desplegable centrado */
+nav {
+  display: none;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.8);
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+nav a {
+  padding: 12px;
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+nav a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Login y panel admin */
+#admin-login, #admin-panel {
+  display: none;
+  background: rgba(0,0,0,0.7);
+  padding: 20px;
+  margin: 15px auto;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+/* Inputs y textarea centrados */
+input, textarea {
+  width: 90%;
+  max-width: 350px;
+  padding: 10px;
+  margin: 10px auto;
+  border-radius: 10px;
+  border: none;
+  display: block;
+}
+
+/* Botones bonitos */
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 20px;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: #2980b9;
+}
+
+/* Contenedor de contenido */
+#contenido {
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 20px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+}
+
+/* Elementos subidos */
+.item {
+  margin: 20px auto;
+  padding: 15px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 15px;
+  background: rgba(255,255,255,0.1);
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.item img, .item video {
+  max-width: 100%;
+  border-radius: 10px;
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iglesia casa del Alfarero</title>
+    <link rel="stylesheet" href="alabanzas.css"> 
+
+
+  </head>
+<body>
+  <header>
+    <button class="menu-btn">☰</button>
+    <button class="admin-btn">Admin</button>
+  </header>
+
+  <nav id="menu">
+    <a href="actividades.html">actividades</a>
+    <a href="cultos.html">cultos</a>
+    <a href="predicas.html">predicas</a>
+    <a href="reuniones.html">reuniones</a>
+     <a href="alabanzas.html">Alabanzas</a>
+      <a href="index.html">Inicio</a>
+  </nav>
+
+  <!-- Login -->
+  <section id="admin-login">
+    <h2>Acceso Administrador</h2>
+    <form id="login-form">
+      <input type="email" id="admin-email" placeholder="Correo electrónico" required>
+      <input type="tel" id="admin-phone" placeholder="Número de teléfono" required>
+      <input type="password" id="admin-pass" placeholder="Contraseña" required>
+      <button type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <section id="admin-panel">
+    <h2>Panel de Administrador</h2>
+    <button id="logout-btn">Cerrar sesión</button>
+
+    <h3>Agregar Imagen</h3>
+    <form id="image-form">
+      <input type="file" id="image-url" accept="image/*" required>
+      <button type="submit">Subir Imagen</button>
+    </form>
+
+    <h3>Agregar Video</h3>
+    <form id="video-form">
+      <input type="file" id="video-url" accept="video/*" required>
+      <button type="submit">Subir Video</button>
+    </form>
+
+    <h3>Agregar Texto</h3>
+    <form id="text-form">
+      <textarea id="text-content" placeholder="Escribe tu texto aquí" required></textarea>
+      <button type="submit">Subir Texto</button>
+    </form>
+  </section>
+
+  <!-- Contenido dinámico -->
+  <section id="contenido">
+    <h2>Contenido Subido</h2>
+    <div id="lista-contenido"></div>
+  </section>
+
+  <script>
+    const menuBtn = document.querySelector('.menu-btn');
+    const adminBtn = document.querySelector('.admin-btn');
+    const menu = document.getElementById('menu');
+    const adminLoginSection = document.getElementById('admin-login');
+    const adminPanel = document.getElementById('admin-panel');
+    const listaContenido = document.getElementById('lista-contenido');
+
+    const adminCredentials = {
+      email: "admin@correo.com",
+      phone: "1234567890",
+      password: "4321"
+    };
+
+    let videos = JSON.parse(localStorage.getItem('videos')) || [];
+    let images = JSON.parse(localStorage.getItem('images')) || [];
+    let textos = JSON.parse(localStorage.getItem('textos')) || [];
+
+    // Toggle menu
+    menuBtn.addEventListener('click', ()=> menu.style.display = menu.style.display==='flex' ? 'none':'flex');
+
+    // Toggle admin login
+    adminBtn.addEventListener('click', ()=> {
+      adminLoginSection.style.display = adminLoginSection.style.display==='block' ? 'none':'block';
+    });
+
+    // Login
+    document.getElementById('login-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value;
+      const phone = document.getElementById('admin-phone').value;
+      const pass = document.getElementById('admin-pass').value;
+      if(email===adminCredentials.email && phone===adminCredentials.phone && pass===adminCredentials.password){
+        alert("¡Bienvenido Administrador!");
+        adminLoginSection.style.display='none';
+        adminPanel.style.display='block';
+      } else alert("Datos incorrectos. Verifica correo, teléfono y contraseña.");
+    });
+
+    // Logout
+    document.getElementById('logout-btn').addEventListener('click', ()=>{
+      adminPanel.style.display='none';
+      adminLoginSection.style.display='none';
+    });
+
+    // Subir imagen
+    document.getElementById('image-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const file=document.getElementById('image-url').files[0];
+      if(file){
+        const reader=new FileReader();
+        reader.onload=()=> {
+          images.unshift(reader.result);
+          localStorage.setItem('images', JSON.stringify(images));
+          renderContenido();
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Subir video
+    document.getElementById('video-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const file=document.getElementById('video-url').files[0];
+      if(file){
+        const reader=new FileReader();
+        reader.onload=()=> {
+          videos.unshift(reader.result);
+          localStorage.setItem('videos', JSON.stringify(videos));
+          renderContenido();
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Subir texto
+    document.getElementById('text-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const content=document.getElementById('text-content').value;
+      textos.unshift(content);
+      localStorage.setItem('textos', JSON.stringify(textos));
+      document.getElementById('text-content').value='';
+      renderContenido();
+    });
+
+    // Renderizar
+    function renderContenido(){
+      listaContenido.innerHTML='';
+      images.forEach(img=>{
+        listaContenido.innerHTML+=`<div class="item"><img src="${img}" alt="Imagen"></div>`;
+      });
+      videos.forEach(vid=>{
+        listaContenido.innerHTML+=`<div class="item"><video controls src="${vid}"></video></div>`;
+      });
+      textos.forEach(txt=>{
+        listaContenido.innerHTML+=`<div class="item"><p>${txt}</p></div>`;
+      });
+    }
+
+    renderContenido();
+
+</script>
+
+</body>
+</html>
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+   const links = document.querySelectorAll("nav a");
+  const contenedor = document.getElementById("contenido");
+
+  links.forEach(link => {
+    link.addEventListener("click", function(e) {
+      e.preventDefault(); // evita que se redirija
+      const url = this.getAttribute("href");
+
+      fetch(url)
+        .then(res => res.text())
+        .then(data => {
+          // Creamos un parser para leer solo el body del archivo cargado
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(data, "text/html");
+
+          // Tomamos el contenido del <body> del archivo cargado
+          const bodyContent = doc.body.innerHTML;
+
+          // Inyectamos el contenido en el contenedor principal
+          contenedor.innerHTML = bodyContent;
+        })
+        .catch(() => {
+          contenedor.innerHTML = "<p>Error al cargar el contenido.</p>";
+        });
+    });
+  });
+  </script>
+
+</body>
+</html>

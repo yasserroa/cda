@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iglesia casa del Alfarero</title>
+    <link rel="stylesheet" href="index.css"> 
+    
+</head>
+<body>
+  <div class="hero">
+    <!-- Video de fondo -->
+    <video autoplay muted loop id="fondo">
+      <source src="videodefondo/pastor.mp4" type="video/mp4">
+      Tu navegador no soporta videos HTML5.
+    </video>
+
+    <!-- Barra de navegación -->
+    <nav>
+      <a href="cultos.html" class="link">Cultos</a>&nbsp
+      <a href="actividades.html" class="link">Actividades</a>&nbsp
+      <a href="reuniones.html" class="link">Reuniones</a>&nbsp
+      <a href="predicas.html" class="link">Prédicas</a>&nbsp
+      <a href="alabanzas.html" class="link">Alabanzas</a>&nbsp
+    </nav>
+
+    <!-- Contenido -->
+    <div id="contenido">
+      <h2>Bienvenidos a Iglesia Casa del Alfarero</h2>
+      <p><b>Salmo 133:1</b></p>
+      <p>Mirad cuan bueno y cuan delicioso es habitar los hermanos juntos en armonía.</p>
+    </div>
+
+    <!-- Redes sociales dentro del video -->
+    <div class="redes">
+      <a href="https://www.facebook.com/share/19gguTf5Au/?mibextid=wwXIfr" target="_blank" class="facebook">
+        <i class="fab fa-facebook-f"></i> Facebook
+      </a>
+      <a href="https://www.instagram.com/iglesiacasadelalfareroaec?igsh=cDI5bGZoNXFtcHl2" target="_blank" class="instagram">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      <a href="https://www.tiktok.com/@casadelalfarero_aec?lang=es-419" target="_blank" class="tiktok">
+        <i class="fab fa-tiktok"></i> TikTok
+      </a>
+      <a href="http://www.youtube.com/@iglesiacasadelalfarero-aec" target="_blank" class="youtube">
+        <i class="fab fa-youtube"></i> YouTube
+      </a>
+    </div>
+  </div>
+ <script>
+    // Seleccionamos todos los enlaces de navegación
+    const links = document.querySelectorAll('nav a');
+
+    links.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault(); // Evita que cargue el href por defecto
+
+        const url = this.getAttribute('href'); // Obtenemos la página destino
+        window.location.href = url; // Redirecciona a la página
+      });
+    });
+
+ 
+  </script>
+</body>
+</html>
